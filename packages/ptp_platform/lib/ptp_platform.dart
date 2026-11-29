@@ -168,4 +168,26 @@ class PtpPlatform {
 
   /// Link rate of the current router Wi-Fi in Mbps, -1 when unknown (always -1 on iOS).
   static Future<int> wifiLinkMbps() async => (await _call<int?>('wifiLinkMbps')) ?? -1;
+
+  // ---- "Danh bạ qua Bluetooth" (Android only; PBAP pull from a paired old phone). NOT TESTED ON DEVICES.
+
+  /// {supported, enabled}
+  static Future<Map<String, Object?>> btState() async => Map<String, Object?>.from(await _call<Map>('btState'));
+
+  /// Paired devices: [{name, address, kind}].
+  static Future<List<Map<String, Object?>>> btBonded() async =>
+      ((await _call<List<Object?>?>('btBonded')) ?? const []).map((e) => Map<String, Object?>.from(e as Map)).toList();
+
+  /// {path, count, sources} or {error: BT_OFF | BT_CONNECT_FAILED | BT_ACCESS_DENIED | BT_NOT_FOUND | BT_LINK_LOST …}.
+  static Future<Map<String, Object?>> btPullContacts(String address) async =>
+      Map<String, Object?>.from(await _call<Map>('btPullContacts', {'address': address}));
+
+  static Future<void> btCancel() => _call<void>('btCancel');
+
+  /// Opens the system Bluetooth settings (pair the old phone there).
+  static Future<void> btSettings() => _call<void>('btSettings');
+
+  /// Hands a .vcf file to the system Contacts app (official import flow).
+  static Future<ImportResult> importContactsFile(String path) async =>
+      ImportResult(Map<String, Object?>.from(await _call<Map>('importContactsFile', {'path': path})));
 }

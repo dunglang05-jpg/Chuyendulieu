@@ -15,6 +15,62 @@ class S {
     'send': {'vi': 'Gửi dữ liệu', 'en': 'Send data'},
     'apps_title': {'vi': 'Chuyển ứng dụng', 'en': 'Move apps'},
     'apps_tile': {'vi': 'Chuyển ứng dụng', 'en': 'Move apps'},
+    'bt_tile': {'vi': 'Danh bạ qua Bluetooth (máy cũ)', 'en': 'Contacts over Bluetooth (old phone)'},
+    'bt_tile_sub': {
+      'vi': 'Máy cũ không cài được ứng dụng? Lấy danh bạ qua Bluetooth',
+      'en': 'Old phone can’t install the app? Get contacts over Bluetooth'
+    },
+    'bt_title': {'vi': 'Danh bạ qua Bluetooth', 'en': 'Contacts over Bluetooth'},
+    'bt_intro': {
+      'vi': 'Dùng cho máy cũ (Android đời cũ, máy “cục gạch”, iPhone…) không cài được ứng dụng. Máy này lấy danh bạ '
+          'của máy cũ qua Bluetooth như tai nghe/ô tô vẫn làm — máy cũ không cần cài gì. Thử nghiệm, chưa kiểm tra trên máy thật.',
+      'en': 'For old phones (old Android, feature phones, iPhone…) that can’t install the app. This phone reads the old '
+          'phone’s contacts over Bluetooth the way car kits do — nothing to install there. Experimental, not yet tested on real phones.'
+    },
+    'bt_unsupported': {'vi': 'Máy này không có Bluetooth.', 'en': 'This phone has no Bluetooth.'},
+    'bt_step1': {'vi': '1. Bật Bluetooth trên hai máy và ghép đôi máy cũ', 'en': '1. Turn on Bluetooth on both and pair the old phone'},
+    'bt_open_settings': {'vi': 'Mở cài đặt Bluetooth', 'en': 'Open Bluetooth settings'},
+    'bt_step2': {'vi': '2. Chọn máy cũ để lấy danh bạ', 'en': '2. Pick the old phone'},
+    'bt_no_devices': {
+      'vi': 'Chưa có máy nào đã ghép đôi. Bấm “Mở cài đặt Bluetooth”, ghép đôi máy cũ rồi quay lại đây.',
+      'en': 'No paired phone yet. Tap “Open Bluetooth settings”, pair the old phone, then come back.'
+    },
+    'bt_allow_on_old': {
+      'vi': 'Trên máy cũ, bấm “Cho phép” khi được hỏi truy cập danh bạ (có thể có ô “Không hỏi lại”).',
+      'en': 'On the old phone, tap “Allow” when asked for contact access.'
+    },
+    'bt_step3': {'vi': '3. Nhập vào danh bạ máy này', 'en': '3. Import into this phone'},
+    'bt_got': {'vi': 'Đã lấy {n} liên hệ.', 'en': 'Got {n} contacts.'},
+    'bt_import': {'vi': 'Nhập vào Danh bạ', 'en': 'Import into Contacts'},
+    'bt_import_hint': {
+      'vi': 'Ứng dụng Danh bạ đã mở — chọn tài khoản lưu (máy hoặc Google) để hoàn tất.',
+      'en': 'The Contacts app opened — pick where to save (phone or Google) to finish.'
+    },
+    'bt_fallback': {
+      'vi': 'Cách khác nếu không lấy được: trên máy cũ mở Danh bạ › chọn tất cả › Chia sẻ/Gửi › Bluetooth › chọn máy này. '
+          'Máy này nhận tệp .vcf — chạm vào thông báo đã nhận để nhập.',
+      'en': 'Other way: on the old phone open Contacts › select all › Share/Send › Bluetooth › this phone. '
+          'Tap the received .vcf notification here to import.'
+    },
+    'bt_err_BT_OFF': {'vi': 'Bluetooth đang tắt. Hãy bật lên.', 'en': 'Bluetooth is off. Turn it on.'},
+    'bt_err_BT_PERMISSION': {
+      'vi': 'Cần quyền “Thiết bị ở gần” để dùng Bluetooth.',
+      'en': 'The Nearby devices permission is needed for Bluetooth.'
+    },
+    'bt_err_BT_CONNECT_FAILED': {
+      'vi': 'Không kết nối được. Để hai máy gần nhau, mở khóa máy cũ, kiểm tra đã ghép đôi; một số máy rất cũ '
+          'không hỗ trợ chia sẻ danh bạ — dùng cách “Gửi qua Bluetooth” bên dưới.',
+      'en': 'Could not connect. Keep the phones close and the old one unlocked; some very old phones lack '
+          'contact sharing — use “Send via Bluetooth” below.'
+    },
+    'bt_err_BT_ACCESS_DENIED': {
+      'vi': 'Máy cũ từ chối. Trên máy cũ: Cài đặt › Bluetooth › máy này › bật “Chia sẻ danh bạ”, rồi thử lại.',
+      'en': 'The old phone refused. On it: Settings › Bluetooth › this phone › turn on “Contact sharing”, then retry.'
+    },
+    'bt_err_BT_NOT_FOUND': {'vi': 'Máy cũ không có danh bạ để chia sẻ.', 'en': 'The old phone shares no phonebook.'},
+    'bt_err_BT_EMPTY': {'vi': 'Không có liên hệ nào được gửi sang.', 'en': 'No contacts came across.'},
+    'bt_err_BT_LINK_LOST': {'vi': 'Mất kết nối Bluetooth giữa chừng. Thử lại.', 'en': 'Bluetooth dropped. Try again.'},
+    'bt_err_generic': {'vi': 'Lỗi Bluetooth ({code}).', 'en': 'Bluetooth error ({code}).'},
     'apps_pick_title': {'vi': 'Chọn ứng dụng', 'en': 'Choose apps'},
     'apps_pick_note': {
       'vi': 'Chỉ gửi tệp cài đặt, không có tin nhắn/đăng nhập bên trong. Máy nhận sẽ hỏi “Cài đặt?” cho từng ứng dụng. '

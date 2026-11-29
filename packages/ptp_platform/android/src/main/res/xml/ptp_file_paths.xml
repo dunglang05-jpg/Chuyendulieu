@@ -2,4 +2,6 @@
 <paths>
     <!-- Only the received-contacts folder is shared, read-only, with the Contacts app on import -->
     <files-path name="inbox_contacts" path="inbox/contacts/" />
+    <!-- Contacts pulled from an old phone over Bluetooth (PBAP), handed to the Contacts app the same way -->
+    <files-path name="bt_contacts" path="bt-contacts/" />
 </paths>

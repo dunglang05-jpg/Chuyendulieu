@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app/controller.dart';
 import '../l10n/strings.dart';
+import 'bt_contacts_screen.dart';
 import 'clay.dart';
 import 'flow_screen.dart';
 import 'info_screens.dart';
@@ -111,6 +112,27 @@ class HomeScreen extends StatelessWidget {
                 const Icon(Icons.chevron_right_rounded, color: Clay.sub),
               ]),
             ),
+            if (Theme.of(context).platform == TargetPlatform.android) ...[
+              const SizedBox(height: 12),
+              ClaySurface(
+                radius: 24,
+                depth: 6,
+                padding: const EdgeInsets.all(16),
+                onTap: () =>
+                    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BtContactsScreen())),
+                child: Row(children: [
+                  const Icon(Icons.bluetooth_rounded, color: Clay.accent, size: 22),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(S.t('bt_tile'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                      Text(S.t('bt_tile_sub'), style: const TextStyle(fontSize: 12, color: Clay.sub)),
+                    ]),
+                  ),
+                  const Icon(Icons.chevron_right_rounded, color: Clay.sub),
+                ]),
+              ),
+            ],
             const SizedBox(height: 30),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               const Icon(Icons.lock_outline_rounded, size: 14, color: Clay.sub),

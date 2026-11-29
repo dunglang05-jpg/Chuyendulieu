@@ -44,6 +44,7 @@ class PtpPlatformPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activi
     private lateinit var hotspot: Hotspot
     private lateinit var apps: AppsAdapter
     private lateinit var files: FilesAdapter
+    private lateinit var pbap: PbapClient
 
     private var pendingPermission: Pair<Int, MethodChannel.Result>? = null
     private var pendingPermissionCategory: String? = null
@@ -59,6 +60,7 @@ class PtpPlatformPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activi
         hotspot = Hotspot(context)
         apps = AppsAdapter(context)
         files = FilesAdapter(context)
+        pbap = PbapClient(context)
         channel = MethodChannel(b.binaryMessenger, "com.phonetransferpro/ptp_platform")
         channel.setMethodCallHandler(this)
     }
@@ -236,6 +238,31 @@ class PtpPlatformPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activi
                 result.success(null)
             }
             "wifiLinkMbps" -> result.success(hotspot.linkMbps())
+            // "Danh bạ qua Bluetooth" (PBAP pull from an old phone, no app needed there). NOT TESTED ON DEVICES.
+            "btState" -> result.success(pbap.state())
+            "btBonded" -> io(result) { pbap.bonded() }
+            "btPullContacts" -> io(result) {
+                try {
+                    pbap.pull(call.argument<String>("address")!!, File(context.filesDir, "bt-contacts"))
+                } catch (e: java.io.IOException) {
+                    // Our own codes start with BT_; anything else is the link dropping mid-transfer.
+                    mapOf("error" to (e.message?.takeIf { it.startsWith("BT_") } ?: "BT_LINK_LOST"))
+                }
+            }
+            "btCancel" -> {
+                pbap.close()
+                result.success(null)
+            }
+            "btSettings" -> {
+                val act = activity
+                if (act == null) result.success(false) else {
+                    act.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+                    result.success(true)
+                }
+            }
+            "importContactsFile" -> io(result) {
+                withContext(Dispatchers.Main) { contacts.importViaSystemApp(activity, File(call.argument<String>("path")!!)) }
+            }
             "openAppSettings" -> {
                 val i = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -270,6 +297,7 @@ class PtpPlatformPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activi
         }
         if (cat == "contacts") return if (granted(Manifest.permission.READ_CONTACTS)) "granted" else "denied"
         if (cat == "apps") return "granted" // APK files of installed apps need no runtime permission
+        if (cat == "bluetooth") return if (Build.VERSION.SDK_INT < 31 || granted(Manifest.permission.BLUETOOTH_CONNECT)) "granted" else "denied"
         if (cat == "files") return if (files.granted) "granted" else if (Build.VERSION.SDK_INT >= 30) "denied" else "unsupported"
         if (cat == "nearbyWifi") return if (nearbyWifiPermissions().all { granted(it) }) "granted" else "denied"
         val perms = mediaPermissions(cat)
@@ -321,6 +349,7 @@ class PtpPlatformPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activi
             "notifications" -> if (Build.VERSION.SDK_INT >= 33) listOf(Manifest.permission.POST_NOTIFICATIONS) else emptyList()
             "nearbyWifi" -> nearbyWifiPermissions()
             "apps" -> emptyList()
+            "bluetooth" -> if (Build.VERSION.SDK_INT >= 31) listOf(Manifest.permission.BLUETOOTH_CONNECT) else emptyList()
             "contacts" -> if (forImport) emptyList() else listOf(Manifest.permission.READ_CONTACTS)
             else -> mediaPermissions(cat).toMutableList().apply {
                 if (Build.VERSION.SDK_INT >= 34 && cat != "audio") add(Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)

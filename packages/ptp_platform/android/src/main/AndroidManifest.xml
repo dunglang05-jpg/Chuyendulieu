@@ -34,6 +34,12 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
+    <!-- "Danh bạ qua Bluetooth": pull the phonebook from a paired old phone (PBAP over RFCOMM). No scanning:
+         the user pairs in system settings, so no location / BLUETOOTH_SCAN permission is needed. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
     <!-- "Toàn bộ tệp" (Android 11+): read every non-media file in shared storage after the user turns on
          "All files access" in Settings. Restricted on Google Play like QUERY_ALL_PACKAGES. -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
