@@ -49,6 +49,11 @@ class Forwarder {
     _server.listen((client) async {
       final up = await Socket.connect(InternetAddress.loopbackIPv4, target);
       _open.addAll([client, up]);
+      // Test harness only: when the test cuts path A, a write still in flight on the other side of this fake
+      // link fails with "Broken pipe". That is the cut working as intended, not a product error — swallow it
+      // here instead of letting it escape into the test zone (seen as a flaky CI failure 2026-11-14/30).
+      unawaited(client.done.catchError((Object _) {}));
+      unawaited(up.done.catchError((Object _) {}));
       late StreamSubscription<Uint8List> sub;
       sub = client.listen((data) {
         forwarded += data.length;
